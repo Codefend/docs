@@ -19,8 +19,8 @@ hero:
       link: /examples/list#bundlers
 
 features:
-  - title: Popular languages
-    details: Start with C#, C++, Python, Java, JavaScript, or SQL. Each guide shows the source, settings, and result.
+  - title: Any language, any framework
+    details: Rename selected names in Python scripts, PHP apps, Arduino C++, or React and Vue projects. Keep your existing compiler and build tools.
     link: /examples/list#languages
     linkText: View examples
   - title: Migrate your project with AI
@@ -31,6 +31,10 @@ features:
     details: Add Codefend to your Vite, esbuild, Rollup, or Webpack build. Keep the tools and plugins your project already uses.
     link: /examples/list#bundlers
     linkText: See build guides
+  - title: HTML and CSS together
+    details: Rename selected class names consistently across HTML markup and CSS stylesheets. Keep selectors aligned while standard browser attributes stay unchanged.
+    link: /examples/html-css
+    linkText: View the HTML and CSS example
   - title: Two layers of obfuscation
     details: Rename selected names with Codefend, then run your existing uglifier or obfuscator. Add another layer to the same build.
     link: /advanced-usage/multi-layer-obfuscation
