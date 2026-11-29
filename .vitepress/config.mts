@@ -2,7 +2,7 @@ import { defineConfig } from "vitepress";
 
 const siteUrl = "https://codefend.github.io/docs/";
 const description =
-  "Codefend source obfuscation and shared JSON/XML field mappings across apps, games, servers, services, and devices, plus language and build guides.";
+  "Codefend source obfuscation guides for C#, C++, Python, Java, JavaScript, and more, plus Arduino, bundler, and shared JSON/XML data examples.";
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({

@@ -1,7 +1,7 @@
 ---
 layout: home
 title: Source code obfuscation examples and guides
-description: Explore Codefend source obfuscation and shared JSON/XML field mappings across apps, games, servers, services, and Arduino or other devices.
+description: Protect Any Source Code with Codefend. Explore C#, C++, Python, Java, JavaScript, SQL, Arduino, and shared JSON/XML data examples, and add obfuscation to your existing build tools.
 
 hero:
   name: Codefend
