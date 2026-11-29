@@ -24,11 +24,15 @@ console.log(Ox0);
 
 The exact numbering in a larger project depends on the words processed. Use the mapping statistics and generated output when reviewing a build; do not treat these small example numbers as a project-wide naming contract.
 
+### Agree on data fields across backend and frontend
+
+Use [static transformations](/advanced-usage/transformation/static-transformation) for names that must agree across independent builds. If both sides map `m_customerName` to `x1`, the backend can send `{"x1":"Ada"}` and the generated frontend can read `data.x1`. XML element and attribute names can use the same pattern. See the [complete JSON/XML exchange](/examples/shared-data) for a shared mapping file, executable producers and consumers, and deployment compatibility guidance.
+
 ## 3. Generate or bundle
 
 The CLI copies the configured input to a generated directory, transforms matching paths, and processes the copied text files. Build and test that generated source with your usual tools.
 
-The [Rollup](/examples/rollup), [Vite](/examples/vite), and [Webpack](/examples/webpack) integrations run during bundling instead. They do not use the CLI's source-directory generation settings.
+The [Rollup](/examples/rollup), [Vite](/examples/vite), [esbuild](/examples/esbuild), and [Webpack](/examples/webpack) integrations run during bundling instead. They do not use the CLI's source-directory generation settings.
 
 ## Verify the result
 

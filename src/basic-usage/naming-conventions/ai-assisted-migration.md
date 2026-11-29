@@ -33,6 +33,12 @@ Use the same `m_` prefix for application-owned symbols whose callers you control
 
 Start the suffix with an ASCII letter, then use letters or digits. For multiple words, use names such as `m_totalAmount`; additional underscores such as `m_total_amount` are excluded. The prefix marks selection and does not determine visibility or ownership.
 
+## File and folder names
+
+The core CLI can already transform matching `m_` file and folder names in its generated copy. See [folder and file naming conventions](./folders-files-naming-convention) before adopting that workflow.
+
+For current Vite, esbuild, Rollup, or Webpack plugin projects, use `m_` for application-owned names inside file contents and keep file/folder names stable. Do not introduce `m_` path names as part of this migration: matching import strings can change without coordinated file renaming. Plugin filename/folder output support is planned for Codefend v4 and is not available in current plugins.
+
 ## Ask an AI assistant to migrate
 
 Paste the prompt below into your coding assistant. You can narrow its scope to a module or feature before running it on a larger project. Review the resulting changes and test the actual Codefend output.
@@ -56,7 +62,9 @@ Keep the rest of each name descriptive. Preserve language-specific casing, visib
 
 Rename only application-owned symbols whose consumers are inside the same transformed project. Preserve public APIs, library/framework interfaces, entry points, overrides, serialized fields, database keys, environment variables, routes, selectors, and names used through reflection or external string lookups. For internal module exports, rename them only when every importer is controlled by this build and all references can be updated together.
 
-Use syntax-aware symbol refactoring rather than blind text replacement. Update all references, imports, exports, relevant tests, and supported template bindings together. Expand shorthand properties or destructuring where needed to preserve external keys: { userId } may need to become { userId: m_userId }. Do not rename files or folders as part of this source-name migration. Keep dependencies and generated/vendor files outside the editing scope.
+Use syntax-aware symbol refactoring rather than blind text replacement. Update all references, imports, exports, relevant tests, and supported template bindings together. Expand shorthand properties or destructuring where needed to preserve external keys: { userId } may need to become { userId: m_userId }. Do not rename files or folders as part of this source-name migration. With current bundler plugins, introduce m_ only inside file contents and keep paths stable: matching import strings can change without the referenced files being renamed. Coordinated plugin filename/folder output support is planned for v4, not available now. The core CLI has a separate generated-copy path-renaming workflow that requires its own explicit scope and checks. Keep dependencies and generated/vendor files outside the editing scope.
+
+Preserve serialized fields by default. Rename a backend/frontend data-contract field only when an explicitly approved shared static mapping covers every producer and consumer. Reuse the same versioned mapping in both builds, update serializer metadata and lookup strings together, and test real requests and responses. Do not assume independently generated names agree or silently change third-party APIs or stored data.
 
 Check the installed Codefend version and actual selection rules. Honor an existing approved configuration; explain any proposed parser change. Matching text in strings, comments, and paths can also be selected. From 3.3.0, automatic replacement respects the parser's exact occurrences and casing. Audit external names, generated-name collisions, and pool behavior. Use transformation.ignore where appropriate and verify the generated result.
 
@@ -107,6 +115,8 @@ console.log(Ox0({ unitPrice: 5, quantity: 2 }).total);
 All three versions print `10`, and the external data keys stay unchanged. Keep the readable `m_` version as maintained source; Codefend creates the `Ox...` names in generated output. Exact generated identifiers can vary with the configuration and processing order.
 
 ## Check the generated result
+
+If your application deliberately obfuscates a controlled backend/frontend protocol, follow the [shared JSON/XML guide](/examples/shared-data) and give the assistant the agreed mapping. Keep ordinary source-name migration separate from changing that data contract.
 
 An AI refactor prepares source names; it does not establish that every selected name can be obfuscated safely. Review generated code for public names, collisions, matching strings, and shared references. The `m_` preset reduces selection of unrelated underscore names; it does not determine which APIs or data keys are external.
 

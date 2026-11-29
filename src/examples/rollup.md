@@ -101,8 +101,12 @@ In a real application, run your tests against the generated bundle before publis
 
 ## Preserve your external contracts
 
+Use `m_` for application-owned names inside file contents and keep file/folder names stable. Do not introduce `m_` path names in current plugin projects: import text can change without coordinated file renaming. That plugin output support is planned for Codefend v4. The core CLI has a separate [file-renaming workflow](/basic-usage/naming-conventions/folders-files-naming-convention).
+
 This example builds an application entry point rather than a public library API. For a library, retain exported names that consumers import, or configure intentional names to be ignored. The same applies to properties supplied by external services or third-party libraries.
 
 The empty pool uses Codefend's default generated names. Custom fixed pools have known allocation limitations across successive modules, so test a complete multi-module build before using them. The plugin also does not provide a corresponding map for its text replacements; validate source-map requirements separately.
 
 For a Vite application, use the [Vite example](./vite), which applies the adapter only during builds.
+
+For a protocol shared by backend and frontend builds, use the same [static JSON/XML field mappings](./shared-data) in both builds.

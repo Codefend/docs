@@ -114,7 +114,10 @@ Test the application served from `dist` before deployment. Retain the framework 
 
 ## Applying this to a larger application
 
+Use `m_` for application-owned names inside file contents and keep file/folder names stable. Do not introduce `m_` path names in current plugin projects: import text can change without coordinated file renaming. That plugin output support is planned for Codefend v4. The core CLI has a separate [file-renaming workflow](/basic-usage/naming-conventions/folders-files-naming-convention).
+
 - Keep public API names, framework entry points, external JSON fields, and names expected by third-party code stable.
+- For a data protocol you own on both sides, use [shared static JSON/XML mappings](./shared-data) instead of assuming automatic names agree across builds.
 - The plugin accepts `parser.name`, `transformation`, and `debug` options. Choose `startWithMAndUnderscore` for the narrower `m_` convention or `codeOnly` for the existing broader rule; omitted parser settings retain `codeOnly`.
 - Codefend uses text matching; it does not infer component ownership or coordinate HTML, CSS, and JavaScript selectors automatically. Test the production application, including lazy-loaded routes and any shared names.
 - This example uses the default generated-name strategy and an empty pool. Test custom pools across all modules before adopting them; shared pool allocation has known limitations.

@@ -10,7 +10,7 @@
     "docs:build": "vitepress build",
     "docs:preview": "vitepress preview",
     "spell:check": "cspell \"{src/**/*.md,.vitepress/**/*.{ts,mts,vue},scripts/**/*.mjs,README.md}\" --no-progress --show-suggestions",
-    "examples:check": "node scripts/check-examples.mjs && node scripts/check-language-examples.mjs",
+    "examples:check": "node scripts/check-examples.mjs && node scripts/check-language-examples.mjs && node scripts/check-shared-data.mjs",
     "examples:update": "node scripts/update-example-output.mjs",
     "docs:check": "node scripts/check-docs.mjs",
     "check": "npm run spell:check && npm run examples:check && npm run docs:build && npm run docs:check"
@@ -21,6 +21,7 @@
     }
   },
   "devDependencies": {
+    "@xmldom/xmldom": "0.9.12",
     "codefend": "^3.3.0",
     "cspell": "^10.5.2",
     "vitepress": "^1.6.4",

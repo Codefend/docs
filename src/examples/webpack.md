@@ -112,6 +112,8 @@ Run the application's tests against the generated assets before deployment. Keep
 
 ## Integrating with a larger build
 
+Use `m_` for application-owned names inside file contents and keep file/folder names stable. Do not introduce `m_` path names in current plugin projects: import text can change without coordinated file renaming. That plugin output support is planned for Codefend v4. The core CLI has a separate [file-renaming workflow](/basic-usage/naming-conventions/folders-files-naming-convention).
+
 The plugin processes assets available at Webpack's `PROCESS_ASSETS_STAGE_DERIVED` stage, before normal size optimization. It accepts `parser.name`, `transformation`, and `debug` settings. This example selects `startWithMAndUnderscore`; `codeOnly` remains the default when parser settings are omitted. Webpack's `.tap()` method registers the callback; it does not provide a separate obfuscation algorithm.
 
 Keep public exports, external property names, and framework entry points stable. This example uses an empty pool; custom pools need whole-build testing because shared allocation has known limitations. Builds containing CSS, binary assets, multiple chunks, or additional asset plugins also need representative runtime and asset checks.
@@ -119,3 +121,5 @@ Keep public exports, external property names, and framework entry points stable.
 The plugin replaces assets with raw transformed source and does not preserve the original source-map mappings. This example therefore disables source maps. Obfuscation renames selected text; it does not encrypt the application or make embedded credentials safe to distribute.
 
 See [code naming conventions](../basic-usage/naming-conventions/code-naming-convention) for selecting names, and the [Vite example](./vite) for Vite projects.
+
+For a protocol shared by backend and frontend builds, use the same [static JSON/XML field mappings](./shared-data) in both builds.

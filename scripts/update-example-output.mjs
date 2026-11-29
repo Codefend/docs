@@ -76,8 +76,35 @@ try {
       );
     }
   }
+  const shared = join(resources, "shared-data");
+  const sharedFixture = join(temporary, "shared-data");
+  mkdirSync(sharedFixture);
+  cpSync(join(shared, "source"), join(sharedFixture, "source"), {
+    recursive: true,
+  });
+  cpSync(
+    join(shared, "shared-mapping.json"),
+    join(sharedFixture, "shared-mapping.json"),
+  );
+  const sharedBuild = spawnSync(process.execPath, [join(shared, "build.mjs")], {
+    cwd: sharedFixture,
+    encoding: "utf8",
+    timeout: 15000,
+  });
+  assert.ifError(sharedBuild.error);
+  assert.equal(sharedBuild.status, 0, sharedBuild.stderr);
+  mkdirSync(join(shared, "obfuscated"), { recursive: true });
+  for (const file of readdirSync(join(sharedFixture, "release"))) {
+    writeFileSync(
+      join(shared, "obfuscated", file),
+      readFileSync(join(sharedFixture, "release", file), "utf8").replaceAll(
+        "\r\n",
+        "\n",
+      ),
+    );
+  }
   console.log(
-    `Updated ${examples.length} source previews using the actual Codefend CLI. No files were staged.`,
+    `Updated ${examples.length} CLI source previews and the shared-data API previews. No files were staged.`,
   );
 } finally {
   assert.ok(

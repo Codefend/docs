@@ -2,7 +2,7 @@ import { defineConfig } from "vitepress";
 
 const siteUrl = "https://codefend.github.io/docs/";
 const description =
-  "Codefend source obfuscation guides for C#, C++, Python, Java, JavaScript, and more, plus Arduino and bundler examples.";
+  "Codefend source obfuscation, shared JSON and XML field mappings, language guides, Arduino examples, and bundler integrations.";
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
@@ -40,6 +40,7 @@ export default defineConfig({
 
     nav: [
       { text: "Guide", link: "/get-started/introduction" },
+      { text: "Shared Data", link: "/examples/shared-data" },
       { text: "Examples", link: "/examples/list" },
       { text: "Languages", link: "/examples/list#languages" },
     ],
@@ -51,6 +52,7 @@ export default defineConfig({
         items: [
           { text: "Introduction", link: "/get-started/introduction" },
           { text: "How it works", link: "/get-started/how-it-works" },
+          { text: "Backend and frontend data", link: "/examples/shared-data" },
           { text: "Installation", link: "/get-started/installation" },
         ],
       },
@@ -157,6 +159,7 @@ export default defineConfig({
         collapsed: true,
         link: "/examples/list",
         items: [
+          { text: "Shared JSON and XML", link: "/examples/shared-data" },
           { text: "JavaScript (Node.js)", link: "/examples/nodejs" },
           { text: "TypeScript", link: "/examples/typescript" },
           { text: "Arduino", link: "/examples/arduino" },

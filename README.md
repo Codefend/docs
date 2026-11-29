@@ -8,6 +8,8 @@ Bundler integrations are available through [vite-plugin-codefend](https://www.np
 
 For an existing project, use the [AI migration guide](src/basic-usage/naming-conventions/ai-assisted-migration.md) and its copyable prompt to adopt Codefend's code naming conventions.
 
+The [shared JSON/XML guide](src/examples/shared-data.md) demonstrates a backend and frontend built with the same static mappings. It includes runnable producers/readers, renamed JSON keys and XML fields, a local HTTP exchange, and mapping-version guidance.
+
 ## Development
 
 Use Node.js 22.18 or later. CI uses Node.js 24. This requirement belongs to the documentation tools, including CSpell; Codefend's runtime requirement remains Node.js 18 or later.
@@ -29,6 +31,7 @@ This runs spelling, executable CLI examples, the production site build, and gene
 
 - `npm run examples:check` executes the original and generated Node.js program, then verifies the Arduino transformation against the displayed sketch, preserving required filenames and APIs.
 - The same command checks every language fixture through the actual Codefend CLI: source and filenames are preserved, selected names are replaced, direct API results agree, and inverse mappings restore the original text. It also executes the SQL example in SQLite and checks HTML/CSS references.
+- It also builds the shared-data producer and consumer with independent Codefend runtimes, executes their JSON/XML HTTP exchange, and checks XML escaping, unchanged runtime values, preserved source, and rejection of mismatched contracts. The XML parser development dependency runs the browser-style XML reader in Node.js; these checks do not claim browser execution.
 - These checks do not install every language toolchain or claim every example was compiled. Follow each language guide to compile/run both versions with your own SDK. Runtime checks performed during authoring are recorded separately from source-transformation checks.
 - Arduino board compilation requires Arduino CLI and the board platform. Follow the Arduino guide to compile both versions; the automated source check does not compile firmware or test hardware.
 - `npm run docs:preview` serves the production build for a local review.

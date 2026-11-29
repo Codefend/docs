@@ -11,6 +11,10 @@ CLI examples outside Node.js projects use one global Codefend installation, so t
 
 Each guide shows expected obfuscated source directly after the input code and includes a section on adding Codefend to an existing build, test, or CI workflow. CLI examples require Codefend 3.3.0 or later and use the recommended [`startWithMAndUnderscore` preset](/advanced-usage/parser/presets) to select explicit `m_` names without repeating a custom regex. The bundler examples require plugin version 3.3.0 or later and explicitly select the same preset; omitted plugin parser settings retain `codeOnly`.
 
+## Backend and frontend data
+
+[Obfuscate shared JSON and XML fields](/examples/shared-data) with one static mapping used by both builds. The runnable example renames JSON keys, XML elements, and an XML attribute, then verifies that the generated frontend reads the backend's payloads correctly. It also explains mapping versions and compatibility with older clients.
+
 ## Languages
 
 | Language                                 | Example focus                                                                          |

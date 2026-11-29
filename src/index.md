@@ -1,7 +1,7 @@
 ---
 layout: home
 title: Source code obfuscation examples and guides
-description: Protect Any Source Code with Codefend. Explore C#, C++, Python, Java, JavaScript, SQL, and Arduino examples, and add obfuscation to your existing build tools.
+description: Explore Codefend source obfuscation, shared JSON and XML field mappings for backend and frontend builds, language examples, and bundler integrations.
 
 hero:
   name: Codefend
@@ -27,6 +27,10 @@ features:
     details: Copy a prompt to help your coding assistant adopt Codefend's naming conventions, update references, and preserve external interfaces.
     link: /basic-usage/naming-conventions/ai-assisted-migration
     linkText: Get the AI migration prompt
+  - title: JSON and XML payloads
+    details: Give backend and frontend builds the same static mappings. Obfuscate shared JSON keys and XML field names while keeping both sides compatible.
+    link: /examples/shared-data
+    linkText: See the shared data example
   - title: Build integrations
     details: Add Codefend to your Vite, esbuild, Rollup, or Webpack build. Keep the tools and plugins your project already uses.
     link: /examples/list#bundlers
