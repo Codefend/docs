@@ -72,7 +72,7 @@ Both `m_models` and `m_calculator` match the rule; the `.cjs` extension stays un
 
 This file/folder renaming step belongs to the core CLI's copying workflow. The Vite, Rollup, Webpack, and esbuild plugins transform contents; they leave source files in place and let the bundler control output paths and filenames. Selecting the preset in a plugin does not enable the CLI's path-renaming workflow.
 
-Matching text inside import strings can still change during a plugin transformation. Keep import paths stable and use `transformation.ignore` to preserve matching path names when needed; the plugin does not move the referenced files to match those text changes. See [folder and file naming conventions](./folders-files-naming-convention) for the CLI workflow and names your toolchain requires.
+For current plugin projects, introduce `m_` in file contents and keep file/folder names stable. Do not introduce `m_` path names yet: matching import strings can change without the referenced files being moved. Preserve existing matching path words with `transformation.ignore` when needed. Coordinated plugin filename/folder output support is planned for Codefend v4, not available in current plugins. See [folder and file naming conventions](./folders-files-naming-convention) for the CLI workflow and names your toolchain requires.
 
 ## Existing broader conventions
 

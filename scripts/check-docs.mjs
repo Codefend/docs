@@ -81,6 +81,7 @@ const languageRoutes = readdirSync(languageDirectory).map((language) => {
   return metadata.route.slice("/examples/".length);
 });
 for (const route of [
+  "shared-data",
   "arduino",
   "nodejs",
   "vite",

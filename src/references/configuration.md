@@ -62,6 +62,8 @@ Do not use source, its ancestor, or a filesystem root as output. Avoid output ne
 
 Keep replacement names valid for your target language and avoid collisions with names that remain unchanged. Prefixes and pools are not complete language-aware validators. Read the [pool limitations](/advanced-usage/transformation/pool-transformation) before using a pool across files or chunks.
 
+Use the same versioned `transformation.static` array in every participating build for [data fields shared between systems](/examples/shared-data), including apps, games and game servers, services, and Arduino or other devices. Static mappings can coordinate JSON keys and XML names across independent runs; automatically allocated fallback names do not establish that contract.
+
 The generated config retains `node_modules` during transformation and excludes that directory from generation. These are separate behaviors. Optional fields passed directly through the JavaScript API can have different helper defaults; this table describes the CLI-generated configuration.
 
 ## Parser

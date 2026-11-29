@@ -31,6 +31,10 @@ features:
     details: Add Codefend to your Vite, esbuild, Rollup, or Webpack build. Keep the tools and plugins your project already uses.
     link: /examples/list#bundlers
     linkText: See build guides
+  - title: JSON and XML between systems
+    details: Share static mappings across apps, games and game servers, services, and devices such as Arduino boards. Keep renamed JSON and XML fields consistent across participants.
+    link: /examples/shared-data
+    linkText: See the shared data example
   - title: Two layers of obfuscation
     details: Rename selected names with Codefend, then run your existing uglifier or obfuscator. Add another layer to the same build.
     link: /advanced-usage/multi-layer-obfuscation

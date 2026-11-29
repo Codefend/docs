@@ -1,0 +1,4 @@
+JSON: {"schemaVersion":1,"x1":"Ada","x2":1800,"x3":"USD"}
+XML: <order schemaVersion="1" x3="USD"><x1>Ada</x1><x2>1800</x2></order>
+JSON summary: Ada: 1800 USD
+XML summary: Ada: 1800 USD
