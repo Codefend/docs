@@ -9,4 +9,4 @@ Codefend supports the following categories of transformations:
 - [Pool transformation](pool-transformation)
 - [Ignore transformation](ignore-transformation)
 
-For names shared by separately built components, start with [static mappings for backend and frontend JSON/XML fields](/examples/shared-data).
+For names shared by separately built apps, games, services, or devices, start with [static mappings for JSON/XML fields between systems](/examples/shared-data).

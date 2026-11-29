@@ -8,7 +8,7 @@ Bundler integrations are available through [vite-plugin-codefend](https://www.np
 
 For an existing project, use the [AI migration guide](src/basic-usage/naming-conventions/ai-assisted-migration.md) and its copyable prompt to adopt Codefend's code naming conventions.
 
-The [shared JSON/XML guide](src/examples/shared-data.md) demonstrates a backend and frontend built with the same static mappings. It includes runnable producers/readers, renamed JSON keys and XML fields, a local HTTP exchange, and mapping-version guidance.
+The [shared JSON/XML guide](src/examples/shared-data.md) explains static mappings between two or more systems, including apps, services, games and game servers, Arduino boards, and other devices. Backend/frontend communication is one case; its runnable JavaScript producers/readers verify renamed JSON keys and XML fields through a local HTTP exchange, with mapping-version guidance for every participant.
 
 ## Development
 

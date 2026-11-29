@@ -2,7 +2,7 @@ import { defineConfig } from "vitepress";
 
 const siteUrl = "https://codefend.github.io/docs/";
 const description =
-  "Codefend source obfuscation, shared JSON and XML field mappings, language guides, Arduino examples, and bundler integrations.";
+  "Codefend source obfuscation and shared JSON/XML field mappings across apps, games, servers, services, and devices, plus language and build guides.";
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
@@ -52,7 +52,7 @@ export default defineConfig({
         items: [
           { text: "Introduction", link: "/get-started/introduction" },
           { text: "How it works", link: "/get-started/how-it-works" },
-          { text: "Backend and frontend data", link: "/examples/shared-data" },
+          { text: "Data between systems", link: "/examples/shared-data" },
           { text: "Installation", link: "/get-started/installation" },
         ],
       },

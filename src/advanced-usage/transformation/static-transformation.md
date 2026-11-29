@@ -1,6 +1,6 @@
 # Static transformation
 
-Static mappings assign explicit replacement text to chosen names. They let separately built components agree on a name when both use the same mapping. A useful application is [shared JSON and XML fields between backend and frontend builds](/examples/shared-data): rename the field in the producer and its references in the consumer together.
+Static mappings assign explicit replacement text to chosen names. They let separately built components agree on a name when all use the same mapping. A useful application is [shared JSON and XML fields between systems](/examples/shared-data): rename the field in every producer and its references in every consumer together. Participants can be apps, services, games and game servers, Arduino boards, or other devices; backend/frontend communication is one example.
 
 Merge this fragment into your configuration:
 
@@ -35,10 +35,10 @@ An explicit mapping is added to the replacement map even if the discovery parser
 
 ## Shared data formats
 
-If client and server source both use `m_name` and the same static mapping, they can agree on `fieldA` in their generated code. For JSON, that covers both the serialized key and the consumer's property access. For XML, it can cover element names, attribute names, and lookup strings. Keep one versioned mapping source for both builds; automatic names allocated in independent runs are not a shared protocol contract.
+If the participating systems' source uses `m_name` and the same static mapping, they can agree on `fieldA` in their generated code. For JSON, that covers the serialized key and the consumer's property access. For XML, it can cover element names, attribute names, and lookup strings. Keep one versioned mapping source for all builds; automatic names allocated in independent runs are not a shared protocol contract.
 
 The [complete shared-data guide](/examples/shared-data) includes a mapping file, original and generated code, a JSON/XML round trip, and integration guidance. The same approach can apply to other controlled text-based formats when the replacements preserve their syntax.
 
-This changes field names; it does not encrypt values, authenticate requests, or protect network traffic. Third-party clients, older deployed frontend builds, and stored data may still depend on the original field names, so treat a mapping change as a data-contract migration.
+This changes field names; it does not encrypt values, authenticate requests, or protect network traffic. Third-party clients, older app/game/device versions, and stored data may still depend on the original field names, so treat a mapping change as a data-contract migration.
 
 Keep transport security and authentication in your normal application stack. Codefend does not replace either.

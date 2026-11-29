@@ -109,4 +109,4 @@ The empty pool uses Codefend's default generated names. Custom fixed pools have 
 
 For a Vite application, use the [Vite example](./vite), which applies the adapter only during builds.
 
-For a protocol shared by backend and frontend builds, use the same [static JSON/XML field mappings](./shared-data) in both builds.
+For a protocol shared by separately built apps, games, services, or devices, use the same [static JSON/XML field mappings](./shared-data) in every participating build.

@@ -64,7 +64,7 @@ Rename only application-owned symbols whose consumers are inside the same transf
 
 Use syntax-aware symbol refactoring rather than blind text replacement. Update all references, imports, exports, relevant tests, and supported template bindings together. Expand shorthand properties or destructuring where needed to preserve external keys: { userId } may need to become { userId: m_userId }. Do not rename files or folders as part of this source-name migration. With current bundler plugins, introduce m_ only inside file contents and keep paths stable: matching import strings can change without the referenced files being renamed. Coordinated plugin filename/folder output support is planned for v4, not available now. The core CLI has a separate generated-copy path-renaming workflow that requires its own explicit scope and checks. Keep dependencies and generated/vendor files outside the editing scope.
 
-Preserve serialized fields by default. Rename a backend/frontend data-contract field only when an explicitly approved shared static mapping covers every producer and consumer. Reuse the same versioned mapping in both builds, update serializer metadata and lookup strings together, and test real requests and responses. Do not assume independently generated names agree or silently change third-party APIs or stored data.
+Preserve serialized fields by default. Rename a data-contract field shared between systems only when an explicitly approved shared static mapping covers every producer and consumer. Participants may include apps, services, games and game servers, Arduino boards, or other devices, as well as backend/frontend code. Reuse the same versioned mapping in every participating build, update serializer metadata and lookup strings together, and test real messages. Do not assume independently generated names agree or silently change third-party APIs or stored data.
 
 Check the installed Codefend version and actual selection rules. Honor an existing approved configuration; explain any proposed parser change. Matching text in strings, comments, and paths can also be selected. From 3.3.0, automatic replacement respects the parser's exact occurrences and casing. Audit external names, generated-name collisions, and pool behavior. Use transformation.ignore where appropriate and verify the generated result.
 
@@ -116,7 +116,7 @@ All three versions print `10`, and the external data keys stay unchanged. Keep t
 
 ## Check the generated result
 
-If your application deliberately obfuscates a controlled backend/frontend protocol, follow the [shared JSON/XML guide](/examples/shared-data) and give the assistant the agreed mapping. Keep ordinary source-name migration separate from changing that data contract.
+If your systems deliberately obfuscate a controlled shared protocol, follow the [shared JSON/XML guide](/examples/shared-data) and give the assistant the agreed mapping for every participant. Keep ordinary source-name migration separate from changing that data contract.
 
 An AI refactor prepares source names; it does not establish that every selected name can be obfuscated safely. Review generated code for public names, collisions, matching strings, and shared references. The `m_` preset reduces selection of unrelated underscore names; it does not determine which APIs or data keys are external.
 

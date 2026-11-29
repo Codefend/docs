@@ -7,7 +7,7 @@ You choose which names to mark, such as `m_temperature` or `m_calculateTotal`. F
 ## Where to start
 
 - [Install Codefend](installation) and understand [how it works](how-it-works).
-- [Obfuscate shared JSON and XML fields](/examples/shared-data) with the same static mappings in separately built backend and frontend code.
+- [Obfuscate JSON and XML fields between systems](/examples/shared-data) with shared static mappings across apps, games and game servers, services, Arduino boards, or other devices.
 - [Adopt naming conventions with AI](/basic-usage/naming-conventions/ai-assisted-migration) in an existing project using a copyable migration prompt.
 - Try the [Node.js example](/examples/nodejs) for source generation.
 - Follow the [Arduino example](/examples/arduino) for a sketch workflow.

@@ -1,7 +1,7 @@
 ---
 layout: home
 title: Source code obfuscation examples and guides
-description: Explore Codefend source obfuscation, shared JSON and XML field mappings for backend and frontend builds, language examples, and bundler integrations.
+description: Explore Codefend source obfuscation and shared JSON/XML field mappings across apps, games, servers, services, and Arduino or other devices.
 
 hero:
   name: Codefend
@@ -27,8 +27,8 @@ features:
     details: Copy a prompt to help your coding assistant adopt Codefend's naming conventions, update references, and preserve external interfaces.
     link: /basic-usage/naming-conventions/ai-assisted-migration
     linkText: Get the AI migration prompt
-  - title: JSON and XML payloads
-    details: Give backend and frontend builds the same static mappings. Obfuscate shared JSON keys and XML field names while keeping both sides compatible.
+  - title: JSON and XML between systems
+    details: Share static mappings across apps, games and game servers, services, and devices such as Arduino boards. Keep renamed JSON and XML fields consistent across participants.
     link: /examples/shared-data
     linkText: See the shared data example
   - title: Build integrations

@@ -116,4 +116,4 @@ Use `m_` for application-owned names inside file contents and keep file/folder n
 
 See the [code naming conventions](/basic-usage/naming-conventions/code-naming-convention), [AI migration guide](/basic-usage/naming-conventions/ai-assisted-migration), and [configuration reference](/references/configuration) for selecting and preserving names. The [Vite guide](./vite) covers Vite projects.
 
-For a protocol shared by backend and frontend builds, use the same [static JSON/XML field mappings](./shared-data) in both builds.
+For a protocol shared by separately built apps, games, services, or devices, use the same [static JSON/XML field mappings](./shared-data) in every participating build.

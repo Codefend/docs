@@ -122,4 +122,4 @@ The plugin replaces assets with raw transformed source and does not preserve the
 
 See [code naming conventions](../basic-usage/naming-conventions/code-naming-convention) for selecting names, and the [Vite example](./vite) for Vite projects.
 
-For a protocol shared by backend and frontend builds, use the same [static JSON/XML field mappings](./shared-data) in both builds.
+For a protocol shared by separately built apps, games, services, or devices, use the same [static JSON/XML field mappings](./shared-data) in every participating build.
