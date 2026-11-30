@@ -5,6 +5,8 @@ description: Choose a Codefend parser preset and use startWithMAndUnderscore for
 
 # Parser presets
 
+Presets select text; they do not add coordinated filename output to plugins. The core CLI can transform matching paths in generated copies. In current plugin projects, introduce `m_` only inside file contents and keep file/folder names stable. Plugin filename/folder output support is planned for Codefend v4. See [file naming guidance](/basic-usage/naming-conventions/folders-files-naming-convention).
+
 A preset selects a built-in naming rule without requiring a custom regular expression. For new CLI projects, we recommend `startWithMAndUnderscore` when you can mark the internal names you control with `m_`.
 
 This convention gives you narrower selection than `codeOnly`: `m_total` is selected, while unrelated underscore names such as `external_value` and Arduino's `LED_BUILTIN` are left alone. It helps reduce unintended renaming while keeping the source readable.

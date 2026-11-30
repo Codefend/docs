@@ -16,7 +16,7 @@ For example, the CLI can copy `source/m_models/m_calculator.cjs` to `release/Ox0
 
 Use lowercase `m_`, then an ASCII letter followed by letters or digits. Names such as `m_models` and `m_calculator` match; `m_2calculator` and `m_calculator_utils` do not.
 
-This renaming happens in the core CLI's generation workflow. Bundler plugins do not provide this filesystem copying/renaming step: the bundler controls its output paths. Matching import strings can still be transformed as text, so preserve any matching path names with `transformation.ignore` when they must stay unchanged.
+This renaming happens in the core CLI's generation workflow. Bundler plugins do not provide this filesystem copying/renaming step: the bundler controls its output paths. In current plugin projects, introduce `m_` only in file contents and keep file/folder names stable. Do not introduce `m_` path names yet: matching import strings can change without coordinated file renaming. Preserve existing matching path words with `transformation.ignore` when they must stay unchanged. Coordinated plugin filename/folder output support is planned for Codefend v4 and is not available today.
 
 ## Existing hyphenated conventions
 

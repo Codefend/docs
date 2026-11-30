@@ -107,9 +107,13 @@ For a browser application, keep its existing platform, output format, loaders, a
 
 ## Integrating with a larger build
 
+Use `m_` for application-owned names inside file contents and keep file/folder names stable. Do not introduce `m_` path names in current plugin projects: import text can change without coordinated file renaming. That plugin output support is planned for Codefend v4. The core CLI has a separate [file-renaming workflow](/basic-usage/naming-conventions/folders-files-naming-convention).
+
 - The plugin transforms JavaScript and TypeScript file modules through `onLoad`, before esbuild compiles or minifies them. JavaScript, JSX, TypeScript, TSX, and their module extensions are supported, along with configured JavaScript/TypeScript loader overrides.
 - File entry points are required. `stdin` input is not supported. Modules whose contents are supplied by another plugin's loader, including virtual modules, are outside this plugin's transformation step.
 - Preserve public export names, external data keys, and property or path names expected by other systems. `transformation.ignore` preserves words; it does not exclude files or dependency directories.
 - CSS, JSON, text, and binary loaders keep their normal behavior. Codefend does not provide a separate obfuscation source map; check debugging requirements before relying on production source maps.
 
 See the [code naming conventions](/basic-usage/naming-conventions/code-naming-convention), [AI migration guide](/basic-usage/naming-conventions/ai-assisted-migration), and [configuration reference](/references/configuration) for selecting and preserving names. The [Vite guide](./vite) covers Vite projects.
+
+For a protocol shared by separately built apps, games, services, or devices, use the same [static JSON/XML field mappings](./shared-data) in every participating build.

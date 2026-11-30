@@ -1,0 +1,5 @@
+[
+  { "from": "m_customerName", "to": "x1" },
+  { "from": "m_totalCents", "to": "x2" },
+  { "from": "m_currency", "to": "x3" }
+]

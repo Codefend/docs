@@ -11,6 +11,7 @@ You choose which names to mark, such as `m_temperature` or `m_calculateTotal`. F
 - Try the [Node.js example](/examples/nodejs) for source generation.
 - Follow the [Arduino example](/examples/arduino) for a sketch workflow.
 - Integrate it with [Vite](/examples/vite), [esbuild](/examples/esbuild), [Rollup](/examples/rollup), or [Webpack](/examples/webpack).
+- [Obfuscate JSON and XML fields between systems](/examples/shared-data) with shared static mappings across apps, games and game servers, services, Arduino boards, or other devices.
 
 ## What obfuscation provides
 

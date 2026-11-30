@@ -42,6 +42,8 @@ Use a [custom parser](custom-naming-convention) only when your naming convention
 
 Plugin versions 3.3.0 and later accept either `codeOnly` or `startWithMAndUnderscore` through `parser.name`. The narrower `m_` preset is recommended for new projects; `codeOnly` remains the default. Custom regex lists remain available through the core CLI/API.
 
+The core CLI can rename matching file/folder names in generated copies. Current plugins transform file contents without coordinated path renaming, so use `m_` inside file contents and keep paths stable. Do not introduce `m_` file/folder names in plugin projects yet. Plugin filename/folder output support is planned for Codefend v4. See [file naming guidance](/basic-usage/naming-conventions/folders-files-naming-convention).
+
 ## Selection is only one step
 
 Rules can match text in strings, comments, and paths too. From core 3.3.0, automatic replacement uses the exact occurrences selected by the parser, preserving their spelling and matching boundaries. Explicit static replacements are literal, case-sensitive text mappings. Name collisions, pool allocation, and external data contracts still require review.
