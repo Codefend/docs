@@ -13,7 +13,7 @@ This convention gives you narrower selection than `codeOnly`: `m_total` is selec
 
 ## Recommended: startWithMAndUnderscore
 
-Requires **Codefend 3.3.0 or later**. Add this fragment to `.codefendrc.json`:
+Requires **Codefend 3.3.0 or later**. For existing projects, follow the [migration steps below](#prepare-for-codefend-v4) before changing this setting in `.codefendrc.json`:
 
 ```json
 {
@@ -49,9 +49,27 @@ The [CLI language examples](/examples/list) use this preset. To prepare an exist
 | `default`  | Select the broader underscore code-name rule and the hyphenated file-name rule together. This remains the generated configuration's default.                  |
 | `codeOnly` | Keep an existing broad underscore convention, including names such as `l_total`, `f_readSensor`, and `c_User`. It can also select unrelated underscore names. |
 | `fileOnly` | Select hyphenated names beginning with `pkg`, `cmp`, `lib`, `file`, `folder`, `module`, `style`, or `main`.                                                   |
-| `Parser_A` | Compatibility alias for `default`; use `default` in new configurations.                                                                                       |
+| `Parser_A` | Alias for `default` in v3. |
 
 Choose a [custom parser](custom-naming-convention) when your naming rule differs from these presets. Supplying `regexList` alongside a preset name does not change that preset's rules.
+
+## Prepare for Codefend v4
+
+Codefend v4 will remove `default`, `codeOnly`, `fileOnly`, and `Parser_A`. Use `m_` to mark the internal names you want Codefend to rename.
+
+Starting in v3.3.4, the CLI will warn when using these presets. They still work in v3, and the warning does not stop the command. Current plugins do not show this warning.
+
+Rename internal names and update every use of them. Keep public APIs and external data fields unchanged. Test your source, then select `startWithMAndUnderscore` and test the generated output. The [AI migration prompt](/basic-usage/naming-conventions/ai-assisted-migration#copyable-migration-prompt) can help.
+
+To hide this CLI warning, add its code to `debug.ignoredWarnings` in `.codefendrc.json`:
+
+```json
+{
+  "debug": {
+    "ignoredWarnings": ["@parser/deprecated-default-parser-warning"]
+  }
+}
+```
 
 ## What the preset controls
 

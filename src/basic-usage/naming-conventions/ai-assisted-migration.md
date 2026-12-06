@@ -11,7 +11,7 @@ Use an AI coding assistant with access to your repository to prepare an existing
 
 For a CLI project adopting this convention, prefer `startWithMAndUnderscore` over `default`. The default combines broad underscore-name matching with hyphenated file-name matching. The narrower preset selects explicit `m_` names, helping leave unrelated names such as `external_value`, `LED_BUILTIN`, and `file-sensor` alone.
 
-Select it explicitly in `.codefendrc.json`; generating a configuration still selects `default`:
+Rename your internal names and update their uses first. After testing your source, select this preset in `.codefendrc.json`:
 
 ```json
 {
@@ -33,6 +33,10 @@ Use the same `m_` prefix for application-owned symbols whose callers you control
 
 Start the suffix with an ASCII letter, then use letters or digits. For multiple words, use names such as `m_totalAmount`; additional underscores such as `m_total_amount` are excluded. The prefix marks selection and does not determine visibility or ownership.
 
+## Prepare for Codefend v4
+
+Codefend v4 will remove `default`, `codeOnly`, `fileOnly`, and `Parser_A`. Use the prompt below to prepare your project with the current v3 preset. See the [migration steps and CLI warning settings](/advanced-usage/parser/presets#prepare-for-codefend-v4).
+
 ## File and folder names
 
 The core CLI can already transform matching `m_` file and folder names in its generated copy. See [folder and file naming conventions](./folders-files-naming-convention) before adopting that workflow.
@@ -50,7 +54,7 @@ Migrate this project's internal source names to Codefend naming conventions whil
 
 Inspect the repository instructions, language, frameworks, build/test commands, and any existing Codefend configuration first. Work in small, coherent batches using the project's existing tools.
 
-For this m_ migration with Codefend 3.3.0 or later, prefer parser.name: "startWithMAndUnderscore" over "default" in CLI configuration. With version 3.3.0 or later of a bundler plugin, select the same preset through parser.name instead of its default codeOnly selection. Select the preset directly, without a custom regexList. The default parser selects broader underscore names and hyphenated file names; the new preset narrows selection to explicitly marked m_ names, reducing unintended changes to unrelated library names, external fields, or paths. Explain any existing requirement for broader path selection before changing an approved configuration.
+For this m_ migration with Codefend 3.3.0 or later, prefer parser.name: "startWithMAndUnderscore" over "default" in CLI configuration. With version 3.3.0 or later of a bundler plugin, select the same preset through parser.name instead of its default codeOnly selection. Rename internal names and update every use of them. Test the source before switching presets, then test the generated output. Select the preset directly, without a custom regexList. The default parser selects broader underscore names and hyphenated file names; the new preset narrows selection to explicitly marked m_ names, reducing unintended changes to unrelated library names, external fields, or paths. Explain any existing requirement for broader path selection before changing an approved configuration.
 
 Use m_ for application-owned names whose declarations and references we control, regardless of whether they are classes, functions, parameters, locals, or members. Examples: m_Calculator, m_calculateTotal, m_order, m_total, and m_balance.
 
