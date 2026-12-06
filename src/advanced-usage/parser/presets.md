@@ -13,7 +13,7 @@ This convention gives you narrower selection than `codeOnly`: `m_total` is selec
 
 ## Recommended: startWithMAndUnderscore
 
-Requires **Codefend 3.3.0 or later**. Add this fragment to `.codefendrc.json`:
+Requires **Codefend 3.3.0 or later**. For an existing project, migrate application-owned declarations and references to `m_` and test them before switching presets. Then add this fragment to `.codefendrc.json`:
 
 ```json
 {
@@ -49,9 +49,29 @@ The [CLI language examples](/examples/list) use this preset. To prepare an exist
 | `default`  | Select the broader underscore code-name rule and the hyphenated file-name rule together. This remains the generated configuration's default.                  |
 | `codeOnly` | Keep an existing broad underscore convention, including names such as `l_total`, `f_readSensor`, and `c_User`. It can also select unrelated underscore names. |
 | `fileOnly` | Select hyphenated names beginning with `pkg`, `cmp`, `lib`, `file`, `folder`, `module`, `style`, or `main`.                                                   |
-| `Parser_A` | Compatibility alias for `default`; use `default` in new configurations.                                                                                       |
+| `Parser_A` | Compatibility alias for `default`, retained in v3. Follow the v4 preparation steps below for existing projects.                                               |
 
 Choose a [custom parser](custom-naming-convention) when your naming rule differs from these presets. Supplying `regexList` alongside a preset name does not change that preset's rules.
+
+## Prepare for Codefend v4
+
+Codefend v4 will remove `default`, `codeOnly`, `fileOnly`, and `Parser_A`. Prepare for this future major release by explicitly marking application-owned names with `m_`. The final v4 configuration and advanced custom-matching API are still undecided; these steps use the existing v3 preset.
+
+The v3.3.4 CLI migration warning identifies the effective legacy preset, including `default` when `parser` or its name is omitted. It appears once per invocation and does not cause failure by itself. All v3 selection rules and defaults remain unchanged: generated CLI configurations and omitted parser settings select `default`, while plugins default to `codeOnly`. The recommended `startWithMAndUnderscore` preset and valid custom configurations do not receive this warning.
+
+Use the [AI migration prompt](/basic-usage/naming-conventions/ai-assisted-migration#copyable-migration-prompt) to rename controlled declarations and all their references together, preserving external interfaces. Test the migrated source before selecting `startWithMAndUnderscore`, then test the actual generated program or bundle. Changing the parser alone narrows selection and does not migrate existing names. Current plugin projects must keep file and folder names stable; introduce `m_` only inside file contents.
+
+To suppress this CLI warning temporarily, add its stable code to `debug.ignoredWarnings` in `.codefendrc.json`:
+
+```json
+{
+  "debug": {
+    "ignoredWarnings": ["@parser/deprecated-default-parser-warning"]
+  }
+}
+```
+
+Set `debug.ignoredWarnings` to `"all"` to suppress all CLI warnings. Suppression keeps the selected parser's behavior; it does not migrate the project. This setting applies to the core CLI and is not exposed by the current bundler plugins.
 
 ## What the preset controls
 
