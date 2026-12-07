@@ -57,7 +57,7 @@ Choose a [custom parser](custom-naming-convention) when your naming rule differs
 
 Codefend v4 will remove `default`, `codeOnly`, `fileOnly`, and `Parser_A`. Use `m_` to mark the internal names you want Codefend to rename.
 
-Starting in v3.3.4, the CLI will warn when using these presets. They still work in v3, and the warning does not stop the command. Current plugins do not show this warning.
+Starting in v3.3.1, the CLI will warn when using these presets. They still work in v3, and the warning does not stop the command. Current plugins do not show this warning.
 
 Rename internal names and update every use of them. Keep public APIs and external data fields unchanged. Test your source, then select `startWithMAndUnderscore` and test the generated output. The [AI migration prompt](/basic-usage/naming-conventions/ai-assisted-migration#copyable-migration-prompt) can help.
 
