@@ -23,6 +23,8 @@ Requires **Codefend 3.3.0 or later**. For existing projects, follow the [migrati
 }
 ```
 
+From Codefend 3.4.0, `codefend -i` and `codefend --init` write this preset to `.codefendrc.json`. Codefend 3.3.x writes `default`. Upgrading does not migrate existing configurations; rerunning init overwrites the file.
+
 Use the exact spelling shown above. The preset and its regex rule have the same name. The rule is case-sensitive:
 
 ```js
@@ -46,7 +48,7 @@ The [CLI language examples](/examples/list) use this preset. To prepare an exist
 
 | Preset     | When to use it                                                                                                                                                |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `default`  | Select the broader underscore code-name rule and the hyphenated file-name rule together. This remains the generated configuration's default.                  |
+| `default`  | Select the broader underscore code-name rule and the hyphenated file-name rule together. This remains the core CLI/API fallback when `parser` or its name is omitted. |
 | `codeOnly` | Keep an existing broad underscore convention, including names such as `l_total`, `f_readSensor`, and `c_User`. It can also select unrelated underscore names. |
 | `fileOnly` | Select hyphenated names beginning with `pkg`, `cmp`, `lib`, `file`, `folder`, `module`, `style`, or `main`.                                                   |
 | `Parser_A` | Alias for `default` in v3. |

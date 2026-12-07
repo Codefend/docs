@@ -16,7 +16,9 @@ Select the preset in `.codefendrc.json`:
 }
 ```
 
-With version 3.3.0 or later of a bundler plugin, pass the same `parser` object in its options. This recommendation is opt-in: the CLI's generated configuration still uses `default`, and omitted plugin parser settings still use `codeOnly`.
+From Codefend 3.4.0, `codefend -i` and `codefend --init` generate this parser setting. Codefend 3.3.x generates `default`; upgrading leaves existing configurations unchanged. Rerunning init overwrites the configuration file.
+
+With version 3.3.0 or later of a bundler plugin, pass the same `parser` object in its options. Omitted plugin parser settings still use `codeOnly`.
 
 Mark application-owned names with `m_`, regardless of their role:
 
