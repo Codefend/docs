@@ -49,7 +49,7 @@ These settings apply to the CLI's source-copy workflow, not to bundler plugins.
 | `generation.outputDir` | `string`   | `"codefend-output"` | Disposable generated directory. The current CLI removes it before copying.                        |
 | `generation.ignore`    | `string[]` | Listed above        | File/directory names to exclude from copying. Matching uses exact entry names, not glob patterns. |
 
-Do not use source, its ancestor, or a filesystem root as output. Avoid output nested within input and parser-matching names in the output path. Keep binary assets outside the processed source tree; Codefend rewrites copied contents as UTF-8. See [obfuscation](/basic-usage/obfuscation).
+Do not use source, its ancestor, or a filesystem root as output. Avoid output nested within input and parser-matching names in the output path. Follow the [file handling rules](/distribution/build-and-deployment#cli-generate-source-before-your-build) for text and binary assets. See [obfuscation](/basic-usage/obfuscation).
 
 ## Transformation
 

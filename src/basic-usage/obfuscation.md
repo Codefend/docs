@@ -40,6 +40,6 @@ Do not set output to the source directory, an ancestor of the source, or a files
 
 ## Check the generated program
 
-Inspect the generated source and mapping statistics, then build and run its tests. Matching is text-based and can affect strings, public interfaces, and paths. Keep binary files outside the processed input tree: the current CLI rewrites copied contents as UTF-8.
+Inspect the generated source and mapping statistics, then build and run its tests. Matching is text-based and can affect strings, public interfaces, and paths. See [file handling](/distribution/build-and-deployment#cli-generate-source-before-your-build) for text and binary assets.
 
 Use the [troubleshooting guide](/distribution/troubleshooting) when output differs from the original program. See the [command reference](/references/commands) for all CLI options.

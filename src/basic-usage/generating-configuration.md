@@ -37,4 +37,4 @@ For a first source-only project, use separate input and output directories under
 
 Create `source` before running Codefend and keep the output's parent directory present. Choose an output path that contains no parser-matching names. Never point output at the source, a source ancestor, or a directory containing files you need: the current CLI removes the output directory at the start of a run.
 
-Use a text-only input tree. Current CLI processing reads every copied file as UTF-8, so binary assets need to be kept outside that tree and copied separately by your build. See [obfuscation](/basic-usage/obfuscation) for the next steps.
+Use a text-only input tree for this example. See [file handling](/distribution/build-and-deployment#cli-generate-source-before-your-build) for binary assets and [obfuscation](/basic-usage/obfuscation) for the next steps.
