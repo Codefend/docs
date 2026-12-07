@@ -25,7 +25,9 @@ See [installation](/get-started/installation) for the commands and [examples](/e
 
 Keep your original code in `source` and use a disposable sibling directory such as `release` for generated files. Codefend removes existing output before writing. Keep dependencies and compiler output outside the input tree.
 
-From v3.4.0, the CLI transforms UTF-8 text and copies recognized binary formats, such as PNG, JPEG, PDF, ZIP, and common fonts, unchanged. Unsupported encodings or unrecognized content stop generation. Convert text to UTF-8, or exclude the file with `generation.ignore` and copy it separately. Earlier versions need a text-only input tree.
+From v3.4.0, the CLI copies files with a fixed list of common binary extensions unchanged, including `.png`, `.jpg`, `.pdf`, `.zip`, `.woff`, `.ttf`, and `.bin`. Extension matching is case-insensitive. All other files are handled as UTF-8 text, including custom extensions, files without an extension, SVG, JSON, XML, HTML, and CSS.
+
+Extensions determine handling, so give binary assets the correct extension or copy them separately. UTF-16, UTF-32, invalid UTF-8, and unsupported control bytes in text files stop generation. Convert text to UTF-8, or omit the file with `generation.ignore` and copy it separately if needed. Earlier versions need a text-only input tree.
 
 Run from the directory containing `.codefendrc.json`. Choose the command that matches your installation:
 
