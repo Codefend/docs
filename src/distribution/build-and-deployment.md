@@ -23,7 +23,11 @@ See [installation](/get-started/installation) for the commands and [examples](/e
 
 ## CLI: generate source before your build
 
-Keep your original code in a text-only `source` directory. Configure a disposable sibling directory such as `release` for generated code. Codefend removes existing output before writing, so that directory must contain only generated files. Keep binaries, images, dependencies, and compiler output outside the input tree.
+Keep your original code in `source` and use a disposable sibling directory such as `release` for generated files. Codefend removes existing output before writing. Keep dependencies and compiler output outside the input tree.
+
+From v3.4.0, the CLI copies files with a fixed list of common binary extensions unchanged, including `.png`, `.jpg`, `.pdf`, `.zip`, `.woff`, `.ttf`, and `.bin`. Extension matching is case-insensitive. All other files are handled as UTF-8 text, including custom extensions, files without an extension, SVG, JSON, XML, HTML, and CSS.
+
+Handling uses the generated filename's extension, so keep suitable extensions in custom filename mappings. Give binary assets a supported extension or copy them separately. UTF-16, UTF-32, invalid UTF-8, and unsupported control bytes in text files stop generation. Convert text to UTF-8, or omit the file with `generation.ignore` and copy it separately if needed. Earlier versions need a text-only input tree.
 
 Run from the directory containing `.codefendrc.json`. Choose the command that matches your installation:
 

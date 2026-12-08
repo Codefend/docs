@@ -41,6 +41,6 @@ Some names are part of a toolchain contract. For example, Arduino requires the p
 
 `generation.ignore` excludes exact file/directory entry names from CLI copying. It does not accept glob patterns. `transformation.ignore` instead preserves named text during transformation.
 
-Keep binary assets outside the CLI's processed input tree in Codefend: the CLI rewrites copied contents as UTF-8, even when only a filename was intended to change. Let your build copy binary assets unchanged.
+See the [file handling rules](/distribution/build-and-deployment#cli-generate-source-before-your-build) for binary assets. From v3.4.0, files with supported binary extensions can be renamed while their contents stay unchanged.
 
 To change which names are discovered, see [custom parser configuration](/advanced-usage/parser/custom-naming-convention).
