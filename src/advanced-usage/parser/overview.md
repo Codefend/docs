@@ -12,7 +12,7 @@ For new CLI projects using an explicit `m_` naming convention, we recommend [`st
 | `default`                 | Both the underscore code-name rule and hyphenated file-name rule.                                    |
 | `codeOnly`                | Underscore names such as `l_value`, `m_camera`, and `c_User`.                                        |
 | `fileOnly`                | Hyphenated names beginning with `pkg`, `cmp`, `lib`, `file`, `folder`, `module`, `style`, or `main`. |
-| `Parser_A`                | Deprecated alias for `default`; use `default` for new configurations.                                |
+| `Parser_A`                | Deprecated compatibility alias for `default`. |
 
 For example, this configuration selects the recommended `m_` preset:
 

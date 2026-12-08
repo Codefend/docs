@@ -6,11 +6,13 @@ From your project directory, create `.codefendrc.json`:
 npx codefend --init
 ```
 
-Create it once, then edit it for your source layout and naming convention. In Codefend, running `--init` again overwrites an existing configuration; save a copy before regenerating it.
+Create it once, then edit it for your source layout and naming convention. From Codefend 3.4.0, `--init` (or `-i`) writes `parser.name: "startWithMAndUnderscore"`. Codefend 3.3.x writes `parser.name: "default"`.
+
+Upgrading does not migrate existing configurations. Running `--init` again overwrites an existing configuration; save a copy before regenerating it.
 
 The generated configuration includes source/output settings, transformations, parser selection, debugging settings, and generated `__meta` information. See the [configuration reference](/references/configuration).
 
-For a first source-only project, use separate input and output directories under the project root. For example, `source` contains your text sources and `generated` is disposable output. Select the recommended [`startWithMAndUnderscore` preset](/advanced-usage/parser/presets) for application-owned names marked with `m_` in Codefend 3.3.0 or later:
+For a first source-only project, use separate input and output directories under the project root. For example, `source` contains your text sources and `generated` is disposable output. This example uses the recommended [`startWithMAndUnderscore` preset](/advanced-usage/parser/presets) for application-owned names marked with `m_`, supported since Codefend 3.3.0:
 
 ```json
 {

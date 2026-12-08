@@ -1,6 +1,6 @@
 # Configuration
 
-Codefend reads `.codefendrc.json` from the current directory. `npx codefend --init` generates the following default settings, together with a generated `__meta` object containing project/configuration metadata:
+Codefend reads `.codefendrc.json` from the current directory. From Codefend 3.4.0, `npx codefend --init` (or `npx codefend -i`) generates the following default settings, together with a generated `__meta` object containing project/configuration metadata:
 
 ```json
 {
@@ -32,7 +32,7 @@ Codefend reads `.codefendrc.json` from the current directory. `npx codefend --in
     "ignoredWarnings": []
   },
   "parser": {
-    "name": "default"
+    "name": "startWithMAndUnderscore"
   }
 }
 ```
@@ -68,14 +68,16 @@ The generated config retains `node_modules` during transformation and excludes t
 
 ## Parser
 
-| Setting            | Type                                | Default               | Meaning                                                                                                                                  |
-| ------------------ | ----------------------------------- | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `parser.name`      | `string`                            | `"default"`           | `startWithMAndUnderscore` (3.3.0+), `default`, `codeOnly`, `fileOnly`, or `custom`. `Parser_A` remains a deprecated alias for `default`. |
-| `parser.regexList` | `{ name: string, value: string }[]` | Required for `custom` | Named regex-source strings, compiled with the `g` flag.                                                                                  |
+Codefend 3.3.x generates `parser.name: "default"`. Upgrading leaves existing configurations unchanged. Running `--init` again overwrites `.codefendrc.json`; save a copy before regenerating it.
+
+| Setting            | Type                                | Generated default                         | Meaning                                                                                                                                  |
+| ------------------ | ----------------------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `parser.name`      | `string`                            | `"startWithMAndUnderscore"` (3.4.0+)        | `startWithMAndUnderscore` (3.3.0+), `default`, `codeOnly`, `fileOnly`, or `custom`. `Parser_A` remains a deprecated alias for `default`. |
+| `parser.regexList` | `{ name: string, value: string }[]` | Required for `custom`                     | Named regex-source strings, compiled with the `g` flag.                                                                                  |
 
 A custom regex list is used only with `name: "custom"`; a built-in name selects its built-in rules. JSON strings must escape backslashes, and values must omit `/` delimiters and flags. See [parser settings](/advanced-usage/parser/overview).
 
-For new CLI projects using explicit `m_` names, we recommend [`startWithMAndUnderscore`](/advanced-usage/parser/presets). It selects `m_total`, `m_Total`, and `m_value2`, while excluding unrelated underscore names. The generated default remains `default`. Plugin versions 3.3.0 and later expose `parser.name` with just `codeOnly` and `startWithMAndUnderscore`; their default remains `codeOnly`.
+For new CLI projects using explicit `m_` names, we recommend [`startWithMAndUnderscore`](/advanced-usage/parser/presets). It selects `m_total`, `m_Total`, and `m_value2`, while excluding unrelated underscore names. Core CLI/API configurations that omit `parser` or its name still use `default`. Plugin versions 3.3.0 and later expose `parser.name` with just `codeOnly` and `startWithMAndUnderscore`; their default remains `codeOnly`.
 
 The parsers operate on both source text and paths. `codeOnly` selects the underscore rule, not a restriction to executable code or a guarantee that filenames remain unchanged.
 
