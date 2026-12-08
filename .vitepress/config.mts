@@ -43,6 +43,7 @@ export default defineConfig({
       { text: "Shared Data", link: "/examples/shared-data" },
       { text: "Examples", link: "/examples/list" },
       { text: "Languages", link: "/examples/list#languages" },
+      { text: "Changelog", link: "/changelog/" },
     ],
 
     sidebar: [
@@ -152,6 +153,19 @@ export default defineConfig({
         items: [
           { text: "Commands", link: "/references/commands" },
           { text: "Configuration", link: "/references/configuration" },
+        ],
+      },
+      {
+        text: "Changelog",
+        collapsed: true,
+        link: "/changelog/",
+        items: [
+          { text: "Overview", link: "/changelog/" },
+          { text: "Codefend core", link: "/changelog/core" },
+          { text: "Vite plugin", link: "/changelog/vite" },
+          { text: "Rollup plugin", link: "/changelog/rollup" },
+          { text: "Webpack plugin", link: "/changelog/webpack" },
+          { text: "esbuild plugin", link: "/changelog/esbuild" },
         ],
       },
       {
