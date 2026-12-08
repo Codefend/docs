@@ -27,7 +27,7 @@ Keep your original code in `source` and use a disposable sibling directory such 
 
 From v3.4.0, the CLI copies files with a fixed list of common binary extensions unchanged, including `.png`, `.jpg`, `.pdf`, `.zip`, `.woff`, `.ttf`, and `.bin`. Extension matching is case-insensitive. All other files are handled as UTF-8 text, including custom extensions, files without an extension, SVG, JSON, XML, HTML, and CSS.
 
-Extensions determine handling, so give binary assets the correct extension or copy them separately. UTF-16, UTF-32, invalid UTF-8, and unsupported control bytes in text files stop generation. Convert text to UTF-8, or omit the file with `generation.ignore` and copy it separately if needed. Earlier versions need a text-only input tree.
+Handling uses the generated filename's extension, so keep suitable extensions in custom filename mappings. Give binary assets a supported extension or copy them separately. UTF-16, UTF-32, invalid UTF-8, and unsupported control bytes in text files stop generation. Convert text to UTF-8, or omit the file with `generation.ignore` and copy it separately if needed. Earlier versions need a text-only input tree.
 
 Run from the directory containing `.codefendrc.json`. Choose the command that matches your installation:
 

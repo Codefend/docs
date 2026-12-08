@@ -37,7 +37,7 @@ Codefend reads `.codefendrc.json` from the current directory. `npx codefend --in
 }
 ```
 
-For new CLI workflows, prefer an isolated text-only input and a disposable sibling output, as shown in [generating configuration](/basic-usage/generating-configuration). Current path and binary limitations still apply to the generated defaults.
+For a simple CLI workflow, keep source and generated files in separate directories, as shown in [generating configuration](/basic-usage/generating-configuration). See [file handling](/distribution/build-and-deployment#cli-generate-source-before-your-build) for text and binary assets.
 
 ## Generation
 
@@ -49,7 +49,7 @@ These settings apply to the CLI's source-copy workflow, not to bundler plugins.
 | `generation.outputDir` | `string`   | `"codefend-output"` | Disposable generated directory. The current CLI removes it before copying.                        |
 | `generation.ignore`    | `string[]` | Listed above        | File/directory names to exclude from copying. Matching uses exact entry names, not glob patterns. |
 
-Do not use source, its ancestor, or a filesystem root as output. Avoid output nested within input and parser-matching names in the output path. Follow the [file handling rules](/distribution/build-and-deployment#cli-generate-source-before-your-build) for text and binary assets. See [obfuscation](/basic-usage/obfuscation).
+Do not use source, its ancestor, or a filesystem root as output. From v3.4.0, the output path stays unchanged while matching child file and folder names are renamed. See [obfuscation](/basic-usage/obfuscation) for output directory guidance.
 
 ## Transformation
 
