@@ -28,7 +28,7 @@ const pages = htmlFiles(output);
 for (const file of pages) {
   const path = relative(output, file).split(sep).join("/");
   const html = readFileSync(file, "utf8");
-  const route = path === "index.html" ? "" : path.replace(/\.html$/, "");
+  const route = path.replace(/(^|\/)index\.html$/, "$1").replace(/\.html$/, "");
   const canonical = new URL(route, site).href;
   if (path !== "404.html") {
     assert.equal((html.match(/rel="canonical"/g) ?? []).length, 1, path);
@@ -72,6 +72,22 @@ for (const file of pages) {
   }
 }
 const sitemap = readFileSync(join(output, "sitemap.xml"), "utf8");
+for (const page of ["index", "core", "vite", "rollup", "webpack", "esbuild"]) {
+  const route = page === "index" ? "changelog/" : `changelog/${page}`;
+  const html = readFileSync(join(output, `changelog/${page}.html`), "utf8");
+  assert.ok(
+    sitemap.includes(`<loc>${site}${route}</loc>`),
+    `Missing changelog from sitemap: ${route}`,
+  );
+  assert.ok(html.includes("<h1"), `Missing changelog content: ${route}`);
+  if (page !== "index") {
+    assert.match(
+      html,
+      /id="v\d+-\d+-\d+"/,
+      `Missing stable version anchor: ${route}`,
+    );
+  }
+}
 const languageDirectory = join(root, "src/resources/languages");
 const languageRoutes = readdirSync(languageDirectory).map((language) => {
   const metadata = JSON.parse(
@@ -144,5 +160,5 @@ for (const preview of bundlerPreviews.previews) {
 }
 assert.doesNotMatch(sitemap, /\/resources\/|\/examples\/template|\/404/);
 console.log(
-  `Verified ${pages.length} HTML pages, ${links} local links, example content, canonical metadata, and sitemap.`,
+  `Verified ${pages.length} HTML pages, ${links} local links, example and changelog content, canonical metadata, and sitemap.`,
 );

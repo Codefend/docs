@@ -54,6 +54,30 @@ Resource Markdown fragments and the old authoring template are excluded from sit
 
 Use the deployed `/docs/` base when changing site metadata. The build generates canonical and sharing URLs plus a sitemap containing public pages. Search-engine indexing and ranking depend on the search engines; generating metadata does not guarantee placement.
 
+## Writing release notes
+
+New changelog entries for core and all plugins live only in this docs repository. Existing package-repository changelogs remain historical records.
+
+1. Add a concise entry at the top of the package's page under `src/changelog`. Keep features, fixes, compatibility changes, and migration steps that affect users.
+2. Use the package's own version and an explicit anchor, for example `## 3.4.0 (Unreleased) {#v3-4-0}`. Keep it marked Unreleased until npm publication is confirmed, then remove the label without changing the anchor.
+3. Merge and deploy the docs before linking the entry from a GitHub release. GitHub release descriptions link here; do not maintain a second copy of the notes in a package repository.
+
+Copy the matching line into a GitHub release description:
+
+| Package | Release description |
+| --- | --- |
+| Core | `See the [changelog](https://codefend.github.io/docs/changelog/core).` |
+| Vite | `See the [changelog](https://codefend.github.io/docs/changelog/vite).` |
+| Rollup | `See the [changelog](https://codefend.github.io/docs/changelog/rollup).` |
+| Webpack | `See the [changelog](https://codefend.github.io/docs/changelog/webpack).` |
+| esbuild | `See the [changelog](https://codefend.github.io/docs/changelog/esbuild).` |
+
+For a specific version, append its anchor. For example:
+
+```md
+See the [Codefend 3.4.0 changelog](https://codefend.github.io/docs/changelog/core#v3-4-0).
+```
+
 ## Deployment
 
 Pull requests run the validation workflow. The Pages workflow validates and deploys on pushes to `main` or an explicit manual run. Deploy permissions are limited to the deployment job.

@@ -1,0 +1,137 @@
+---
+title: Codefend changelog
+description: Release notes for Codefend core and the command-line tool.
+---
+
+# Codefend
+
+Changes to the `codefend` package and CLI. Bundler plugins have their own changelogs.
+
+## 3.4.0 (Unreleased) {#v3-4-0}
+
+- Generate new CLI configurations with the `startWithMAndUnderscore` parser for `m_` names. Existing configurations and the omitted-parser fallback stay unchanged.
+- Check generation paths before removing output, rejecting missing input and unsafe destinations.
+- Keep the configured output path unchanged while renaming matching file and folder names inside it.
+- Exclude the generated output directory from source traversal.
+- Copy files with common binary extensions unchanged and validate other files as UTF-8 text. See [file handling](/distribution/build-and-deployment#cli-generate-source-before-your-build).
+- Warn that `default`, `codeOnly`, `fileOnly`, and `Parser_A` will be removed in v4, with [migration guidance](/basic-usage/naming-conventions/ai-assisted-migration).
+
+## 3.3.0 {#v3-3-0}
+
+2026-11-28 · [GitHub release](https://github.com/Codefend/core/releases/tag/v3.3.0)
+
+- Add the opt-in `startWithMAndUnderscore` parser for explicitly marked `m_` names. Existing parser defaults stay unchanged.
+- Preserve the selected parser's exact matches and casing during replacement.
+- Treat static replacement keys as literal, case-sensitive text.
+- Prefer longer matches that start at the same position, and apply replacements once so inserted text is not replaced again.
+
+## 3.2.1 {#v3-2-1}
+
+2026-11-25 · [GitHub release](https://github.com/Codefend/core/releases/tag/3.2.1)
+
+- Correct the `--check` and `--obfuscate` help descriptions.
+- Count repeated matches correctly in statistics.
+- Preserve `process.argv` when calling `startCLI`.
+- Stop generation when a required file cannot be read.
+
+## 3.2.0 {#v3-2-0}
+
+2024-08-18 · [GitHub release](https://github.com/Codefend/core/releases/tag/3.2.0)
+
+- Display statistics, errors, and warnings in tables.
+- Fix validation errors for valid pool entries.
+
+## 3.1.0 {#v3-1-0}
+
+2024-08-04 · [GitHub release](https://github.com/Codefend/core/releases/tag/3.1.0)
+
+- Add the `codeOnly` and `fileOnly` parser presets.
+- Rename `Parser_A` to `default`, keeping the old name as a deprecated alias.
+- Add `debug.ignoredWarnings` to hide all warnings or selected warning codes.
+- Exclude `package-lock.json` from generation in new configurations.
+
+## 3.0.2 {#v3-0-2}
+
+2024-07-17 · [GitHub release](https://github.com/Codefend/core/releases/tag/3.0.2)
+
+- Improve CLI output and correct the displayed count of obfuscated words.
+
+## 3.0.0 {#v3-0-0}
+
+2023-12-27 · [GitHub release](https://github.com/Codefend/core/releases/tag/v3.0.0)
+
+- Add CLI file and folder renaming, including matching path references in source text.
+- Add pool transformation to choose replacement words from a supplied list or text.
+- **Breaking:** change the `.codefendrc.json` format. See the [v3 migration guide](/migrations/codefend-v3).
+
+## 2.1.0 {#v2-1-0}
+
+2023-02-12 · [GitHub release](https://github.com/Codefend/core/releases/tag/v2.1.0)
+
+- Check for outdated configuration files.
+- Replace the old `debug` option with `stats`.
+
+## 2.0.0 {#v2-0-0}
+
+2023-02-12 · [GitHub release](https://github.com/Codefend/core/releases/tag/v2.0.0)
+
+- Fix CLI startup failures.
+- Rework statistics and show more detail about processed, ignored, and predefined words.
+- **Breaking:** update statistics behavior. Consult the original release notes when upgrading an older integration.
+
+## 1.6.0 {#v1-6-0}
+
+2023-01-12 · [GitHub release](https://github.com/Codefend/core/releases/tag/v1.6.0)
+
+- Show ignored and predefined words separately from other matches.
+- Respect the setting that disables debug output.
+
+## 1.5.0 {#v1-5-0}
+
+2023-01-07 · [GitHub release](https://github.com/Codefend/core/releases/tag/v1.5.0)
+
+- Add the `-v` shortcut to display the CLI version.
+
+## 1.4.1 {#v1-4-1}
+
+2023-01-06 · [GitHub release](https://github.com/Codefend/core/releases/tag/v1.4.1)
+
+- Add the output directory to generation's internal ignore list.
+
+## 1.4.0 {#v1-4-0}
+
+2023-01-06 · [GitHub release](https://github.com/Codefend/core/releases/tag/v1.4.0)
+
+- Fix the CLI launcher and missing debug settings in generated configurations.
+- Enable debug output by default and improve logging.
+- Keep `node_modules` unchanged during transformation by default.
+
+## 1.3.0 {#v1-3-0}
+
+2023-01-05 · [GitHub release](https://github.com/Codefend/core/releases/tag/v1.3.0)
+
+- Add CLI initialization, configuration checks, version display, and generation across project folders.
+- Load custom regular expressions from configuration files.
+- Keep the configuration file out of obfuscation.
+
+## 1.2.0 {#v1-2-0}
+
+2023-01-04 · [GitHub release](https://github.com/Codefend/core/releases/tag/v1.2.0)
+
+- Add logging.
+
+## 1.1.0 {#v1-1-0}
+
+2023-01-03 · [GitHub release](https://github.com/Codefend/core/releases/tag/v1.1.0)
+
+- Improve package exports.
+
+## 1.0.0 {#v1-0-0}
+
+2023-01-03 · [GitHub release](https://github.com/Codefend/core/releases/tag/v1.0.0)
+
+- Initial release with support for multiple parser expressions.
+
+## Earlier release descriptions
+
+The [GitHub release archive](https://github.com/Codefend/core/releases) retains the original descriptions, including prereleases and smaller maintenance updates.
