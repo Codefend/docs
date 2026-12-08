@@ -37,9 +37,7 @@ Codefend reads `.codefendrc.json` from the current directory. From Codefend 3.4.
 }
 ```
 
-Codefend 3.3.x generates `parser.name: "default"`. Upgrading leaves existing configurations unchanged. Running `--init` again overwrites `.codefendrc.json`; save a copy before regenerating it.
-
-For new CLI workflows, prefer an isolated text-only input and a disposable sibling output, as shown in [generating configuration](/basic-usage/generating-configuration). Current path and binary limitations still apply to the generated defaults.
+For a simple CLI workflow, keep source and generated files in separate directories, as shown in [generating configuration](/basic-usage/generating-configuration). See [file handling](/distribution/build-and-deployment#cli-generate-source-before-your-build) for text and binary assets.
 
 ## Generation
 
@@ -69,6 +67,8 @@ Use the same versioned `transformation.static` array in every participating buil
 The generated config retains `node_modules` during transformation and excludes that directory from generation. These are separate behaviors. Optional fields passed directly through the JavaScript API can have different helper defaults; this table describes the CLI-generated configuration.
 
 ## Parser
+
+Codefend 3.3.x generates `parser.name: "default"`. Upgrading leaves existing configurations unchanged. Running `--init` again overwrites `.codefendrc.json`; save a copy before regenerating it.
 
 | Setting            | Type                                | Generated default                         | Meaning                                                                                                                                  |
 | ------------------ | ----------------------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
