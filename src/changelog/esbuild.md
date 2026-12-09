@@ -5,6 +5,11 @@ description: Release notes for esbuild-plugin-codefend.
 
 # esbuild plugin changelog
 
+## 3.4.0 (Unreleased) {#v3-4-0}
+
+- Require Codefend `^3.4.0`.
+- Keep release notes in the documentation site.
+
 ## 3.3.0 {#v3-3-0}
 
 - Add `parser.name` with `codeOnly` and `startWithMAndUnderscore` choices.
