@@ -5,7 +5,7 @@ description: Release notes for Codefend core and the command-line tool.
 
 # Codefend
 
-## 3.4.0 (Unreleased) {#v3-4-0}
+## 3.4.0 {#v3-4-0}
 
 - Generate new CLI configurations with the `startWithMAndUnderscore` parser for `m_` names. Existing configurations and the omitted-parser fallback stay unchanged.
 - Check generation paths before removing output, rejecting missing input and unsafe destinations.
