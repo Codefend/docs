@@ -11,7 +11,7 @@ description: Release notes for Codefend core and the command-line tool.
 - Check generation paths before removing output, rejecting missing input and unsafe destinations.
 - Keep the configured output path unchanged while renaming matching file and folder names inside it.
 - Exclude the generated output directory from source traversal.
-- Copy files with common binary extensions unchanged and validate other files as UTF-8 text. See [file handling](/distribution/build-and-deployment#cli-generate-source-before-your-build).
+- Copy files with common binary extensions unchanged and obfuscate UTF-8 text. Copy unsupported encodings and control bytes unchanged, with a warning for each file instead of stopping generation. See [file handling](/distribution/build-and-deployment#cli-generate-source-before-your-build).
 - Warn that `default`, `codeOnly`, `fileOnly`, and `Parser_A` will be removed in v4, with [migration guidance](/basic-usage/naming-conventions/ai-assisted-migration).
 
 ## 3.3.0 {#v3-3-0}
