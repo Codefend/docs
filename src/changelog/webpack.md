@@ -36,6 +36,10 @@ description: Release notes for webpack-plugin-codefend.
 - Use the Codefend 3 engine and add the `transformation.pool` option.
 - Replace Webpack's deprecated `optimizeChunkAssets` hook with `processAssets`.
 
+## 3.0.3 {#v3-0-3}
+
+- Move Webpack source type definitions to development dependencies and update development tools.
+
 ## 3.0.2 {#v3-0-2}
 
 - Fix generated source not replacing the original source.
@@ -61,3 +65,7 @@ description: Release notes for webpack-plugin-codefend.
 
 - Add compatibility with Codefend 2.
 - Validate plugin options.
+
+## 1.0.0 {#v1-0-0}
+
+- Initial release of the Webpack plugin.

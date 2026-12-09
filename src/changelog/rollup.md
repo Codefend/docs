@@ -30,6 +30,10 @@ description: Release notes for rollup-plugin-codefend.
 
 - Use the Codefend 3 engine and add the `transformation.pool` option.
 
+## 3.1.2 {#v3-1-2}
+
+- Correct the package repository URL and update development tools and formatting checks.
+
 ## 3.1.1 {#v3-1-1}
 
 - Correct the Node.js example.
@@ -60,3 +64,11 @@ description: Release notes for rollup-plugin-codefend.
 
 - Add compatibility with Codefend 2.
 - Validate plugin options.
+
+## 1.0.1 {#v1-0-1}
+
+- Require Codefend `^1.6.0` and expand the ignored/predefined-name examples.
+
+## 1.0.0 {#v1-0-0}
+
+- Initial release of the Rollup plugin.

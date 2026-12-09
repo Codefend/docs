@@ -61,6 +61,7 @@ New changelog entries for core and all plugins live only in this docs repository
 1. Add a concise entry at the top of the package's page under `src/changelog`. Keep features, fixes, compatibility changes, and migration steps that affect users.
 2. Use the package's own version and an explicit anchor, for example `## 3.4.0 (Unreleased) {#v3-4-0}`. Keep it marked Unreleased until npm publication is confirmed, then remove the label without changing the anchor.
 3. Merge and deploy the docs before linking the entry from a GitHub release. GitHub release descriptions link here; do not maintain a second copy of the notes in a package repository.
+4. Include every stable tag and GitHub release. Skip prereleases. Summarize commit diffs when release notes are missing; use "No notable changes documented." when nothing notable can be verified.
 
 Copy the matching line into a GitHub release description:
 

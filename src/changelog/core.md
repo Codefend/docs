@@ -7,6 +7,8 @@ description: Release notes for Codefend core and the command-line tool.
 
 ## 3.4.0 {#v3-4-0}
 
+<p class="release-meta"><time datetime="2026-12-09">2026-12-09</time> · <a href="https://github.com/Codefend/core/releases/tag/v3.4.0">GitHub release</a></p>
+
 - Generate new CLI configurations with the `startWithMAndUnderscore` parser for `m_` names. Existing configurations and the omitted-parser fallback stay unchanged.
 - Check generation paths before removing output, rejecting missing input and unsafe destinations.
 - Keep the configured output path unchanged while renaming matching file and folder names inside it.
@@ -83,6 +85,24 @@ description: Release notes for Codefend core and the command-line tool.
 
 - Show ignored and predefined words separately from other matches.
 - Respect the setting that disables debug output.
+
+## 1.5.3 {#v1-5-3}
+
+<p class="release-meta"><time datetime="2023-01-09">2023-01-09</time> · <a href="https://github.com/Codefend/core/releases/tag/v1.5.3">GitHub release</a></p>
+
+- Exclude source files from the npm package and update package keywords.
+
+## 1.5.2 {#v1-5-2}
+
+<p class="release-meta"><time datetime="2023-01-09">2023-01-09</time> · <a href="https://github.com/Codefend/core/releases/tag/v1.5.2">GitHub release</a></p>
+
+- Correct the package version to 1.5.2.
+
+## 1.5.1 {#v1-5-1}
+
+<p class="release-meta"><time datetime="2023-01-09">2023-01-09</time> · <a href="https://github.com/Codefend/core/releases/tag/v1.5.1">GitHub release</a></p>
+
+- Remove the filename-matching rule from default options and clarify CLI help.
 
 ## 1.5.0 {#v1-5-0}
 
