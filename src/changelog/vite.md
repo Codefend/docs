@@ -7,7 +7,7 @@ description: Release notes for vite-plugin-codefend.
 
 ## 3.4.0 (Unreleased) {#v3-4-0}
 
-- Updated the Codefend dependency to `^3.4.0`.
+- Updated to Codefend `^3.4.0`.
 
 ## 3.3.0 {#v3-3-0}
 
