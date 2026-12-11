@@ -5,7 +5,7 @@ description: Release notes for webpack-plugin-codefend.
 
 # Webpack plugin changelog
 
-## 3.4.0 (Unreleased) {#v3-4-0}
+## 3.4.0 {#v3-4-0}
 
 - Updated to Codefend `^3.4.0`.
 
