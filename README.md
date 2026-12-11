@@ -27,7 +27,7 @@ The CLI examples use the installed Codefend 3.3.0 or later package and select `s
 npm run check
 ```
 
-This runs spelling, executable CLI examples, the production site build, and generated-page checks for links, canonical metadata, and the sitemap. The site build also rejects dead Markdown links.
+This runs spelling, analytics consent/event checks, executable CLI examples, the production site build, and generated-page checks for links, canonical metadata, and the sitemap. The site build also rejects dead Markdown links.
 
 - `npm run examples:check` executes the original and generated Node.js program, then verifies the Arduino transformation against the displayed sketch, preserving required filenames and APIs.
 - The same command checks every language fixture through the actual Codefend CLI: source and filenames are preserved, selected names are replaced, direct API results agree, and inverse mappings restore the original text. It also executes the SQL example in SQLite and checks HTML/CSS references.
@@ -82,6 +82,15 @@ See the [Codefend 3.4.0 changelog](https://codefend.github.io/docs/changelog/cor
 ## Deployment
 
 Pull requests run the validation workflow. The Pages workflow validates and deploys on pushes to `main` or an explicit manual run. Deploy permissions are limited to the deployment job.
+
+### Analytics
+
+1. Create a Google Analytics 4 Web data stream for `https://codefend.github.io/docs/`.
+2. Turn off **Enhanced measurement** in that stream. The site sends its own page views and outbound clicks; automatic measurement would duplicate them.
+3. In GitHub **Settings → Secrets and variables → Actions → Variables**, add `VITE_GA_MEASUREMENT_ID` with the stream's `G-…` Measurement ID. This identifier is public.
+4. Deploy and verify page navigation and outbound clicks in Google Analytics Realtime after accepting analytics. Rejecting must produce no Analytics requests.
+
+Tracking runs only on the production docs address after consent. Missing IDs, local development, and previews leave it off. The [privacy page](src/privacy.md) explains the choice; visitors can change it at the bottom of any page. No analytics package is required.
 
 ## License
 
