@@ -5,6 +5,10 @@ description: Release notes for vite-plugin-codefend.
 
 # Vite plugin changelog
 
+## 3.4.0 {#v3-4-0}
+
+- Updated Codefend dependency to `^3.4.0`.
+
 ## 3.3.0 {#v3-3-0}
 
 - Add `parser.name` with `codeOnly` and `startWithMAndUnderscore` choices.

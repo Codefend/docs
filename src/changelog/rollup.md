@@ -5,6 +5,10 @@ description: Release notes for rollup-plugin-codefend.
 
 # Rollup plugin changelog
 
+## 3.4.0 {#v3-4-0}
+
+- Updated Codefend dependency to `^3.4.0`.
+
 ## 3.3.0 {#v3-3-0}
 
 - Add `parser.name` with `codeOnly` and `startWithMAndUnderscore` choices.
@@ -24,6 +28,10 @@ description: Release notes for rollup-plugin-codefend.
 ## 3.2.0 {#v3-2-0}
 
 - Use the Codefend 3 engine and add the `transformation.pool` option.
+
+## 3.1.2 {#v3-1-2}
+
+- Correct the package repository URL and update development tools and formatting checks.
 
 ## 3.1.1 {#v3-1-1}
 
@@ -55,3 +63,11 @@ description: Release notes for rollup-plugin-codefend.
 
 - Add compatibility with Codefend 2.
 - Validate plugin options.
+
+## 1.0.1 {#v1-0-1}
+
+- Require Codefend `^1.6.0` and expand the ignored/predefined-name examples.
+
+## 1.0.0 {#v1-0-0}
+
+- Initial release of the Rollup plugin.
