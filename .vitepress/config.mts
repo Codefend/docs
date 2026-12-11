@@ -14,7 +14,7 @@ export default defineConfig({
   base: "/docs/",
   srcDir: "src",
   srcExclude: ["resources/**/*.md", "examples/template.md"],
-  head: [["link", { rel: "icon", type: "image/png", href: "/docs/favicon-badge-small.png" }]],
+  head: [["link", { rel: "icon", type: "image/png", href: "/docs/favicon-badge-c85.png" }]],
   cleanUrls: true,
   sitemap: { hostname: siteUrl },
   transformHead({ pageData }) {
