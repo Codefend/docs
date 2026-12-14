@@ -68,7 +68,7 @@ function choose(accepted) {
 .analytics-consent {
   position: fixed;
   bottom: 16px;
-  left: 16px;
+  right: 16px;
   z-index: 100;
   width: min(480px, calc(100vw - 32px));
   max-height: calc(100dvh - 32px);
