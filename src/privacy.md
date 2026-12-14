@@ -10,8 +10,9 @@ you accept, the site does not load Google Analytics or send it visit data.
 
 If you accept, Google receives page visits, clicks on external links, referral
 information, and browser/device and network information. We use this to improve the docs.
-Advertising features are disabled. Page and link URLs exclude query strings and
-fragments. Google uses cookies to distinguish visits.
+Advertising features are disabled. Google measures visits and outbound clicks
+automatically and receives page and link URLs, which may include query strings.
+Google uses cookies to distinguish visits.
 
 Your analytics choice is stored in this browser for 180 days. Analytics cookies
 also expire after 180 days. You can change your choice using **Cookie settings**

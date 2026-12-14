@@ -14,12 +14,8 @@ function fixture({ saved, blockedStorage = false, production = true, origin } = 
   let reloads = 0;
   location.reload = () => reloads++;
   const document = {
-    title: "Codefend",
-    referrer: "https://example.com/search?private=value#fragment",
     head: { appendChild: (script) => scripts.push(script) },
     createElement: () => ({}),
-    addEventListener: (name, callback) => listeners.set(name, callback),
-    removeEventListener: (name) => listeners.delete(name),
     get cookie() {
       return "codefend_docs_ga=one; _ga_TEST123456=two; other_cookie=keep";
     },
@@ -32,11 +28,15 @@ function fixture({ saved, blockedStorage = false, production = true, origin } = 
     document,
     localStorage: {
       getItem(name) {
-        if (blockedStorage) throw new Error("Storage blocked");
+        if (blockedStorage) {
+          throw new Error("Storage blocked");
+        }
         return storage.get(name) ?? null;
       },
       setItem(name, value) {
-        if (blockedStorage) throw new Error("Storage blocked");
+        if (blockedStorage) {
+          throw new Error("Storage blocked");
+        }
         storage.set(name, value);
       },
     },
@@ -75,7 +75,6 @@ test("SSR, missing IDs, development, and other sites leave analytics off", () =>
 test("no tag or queued events before acceptance or after rejection", () => {
   const { analytics, scripts, events } = fixture();
   analytics.start();
-  analytics.pageView();
   assert.equal(analytics.choice(), null);
   assert.deepEqual(events(), []);
   analytics.choose(false);
@@ -85,7 +84,7 @@ test("no tag or queued events before acceptance or after rejection", () => {
   assert.equal(scripts.length, 0);
 });
 
-test("saved acceptance starts once, with advertising denied", () => {
+test("acceptance loads Google once with automatic measurement and advertising denied", () => {
   const { analytics, scripts, events } = fixture({ saved: savedChoice(true) });
   analytics.start();
   analytics.start();
@@ -99,7 +98,8 @@ test("saved acceptance starts once, with advertising denied", () => {
     ad_personalization: "denied",
   }]);
   const config = events().find(([command]) => command === "config")[2];
-  assert.equal(config.send_page_view, false);
+  assert.notEqual(config.send_page_view, false);
+  assert.equal(events().filter(([command]) => command === "event").length, 0);
   assert.equal(config.allow_google_signals, false);
   assert.equal(config.allow_ad_personalization_signals, false);
   assert.equal(config.cookie_path, "/docs/");
@@ -126,53 +126,12 @@ test("blocked storage stays off until consent, without breaking the choice", () 
   assert.equal(reloads(), 1);
 });
 
-test("page navigation counts once and excludes query strings and fragments", () => {
-  const { analytics, browser, events } = fixture();
-  browser.location.href = "https://codefend.github.io/docs/?token=private#start";
+test("withdrawal disables Google, clears this site's cookies, persists rejection, and reloads", () => {
+  const { analytics, browser, storage, deletedCookies, reloads } = fixture();
   analytics.choose(true);
-  analytics.pageView();
-  browser.location.hash = "#another-heading";
-  analytics.pageView();
-  browser.location.href = "https://codefend.github.io/docs/examples/vite?token=private#setup";
-  browser.document.title = "Vite | Codefend";
-  analytics.pageView();
-  analytics.pageView();
-  const views = events().filter(([command, name]) => command === "event" && name === "page_view");
-  assert.equal(views.length, 2);
-  assert.deepEqual(views[1][2], {
-    page_location: "https://codefend.github.io/docs/examples/vite",
-    page_title: "Vite | Codefend",
-    page_referrer: "https://codefend.github.io/docs/",
-  });
-  assert.equal(views[0][2].page_referrer, "https://example.com/search");
-  assert.ok(!JSON.stringify(events()).includes("private"));
-});
-
-test("outbound clicks exclude internal links, non-web links, and URL parameters", () => {
-  const { analytics, listeners, events } = fixture();
-  analytics.choose(true);
-  const click = (href) => listeners.get("click")({ target: { closest: () => ({ href }) } });
-  click("https://codefend.github.io/docs/examples/vite");
-  click("mailto:someone@example.com");
-  click("https://github.com/Codefend/core?token=private#readme");
-  click("https://www.npmjs.com/package/codefend");
-  const clicks = events().filter(([, name]) => name === "click");
-  assert.equal(clicks.length, 2);
-  assert.deepEqual(clicks[0][2], { link_url: "https://github.com/Codefend/core", link_domain: "github.com", outbound: true });
-  assert.ok(!JSON.stringify(clicks).includes("private"));
-});
-
-test("withdrawal stops events, clears this site's cookies, persists rejection, and reloads", () => {
-  const { analytics, browser, events, storage, listeners, deletedCookies, reloads } = fixture();
-  analytics.choose(true);
-  const before = events().length;
   analytics.choose(false);
-  browser.location.href = "https://codefend.github.io/docs/examples/vite";
-  analytics.pageView();
-  assert.equal(events().length, before);
   assert.equal(browser[`ga-disable-${id}`], true);
   assert.equal(JSON.parse(storage.get(key)).accepted, false);
-  assert.equal(listeners.has("click"), false);
   assert.equal(reloads(), 1);
   assert.ok(deletedCookies.some((value) => value.startsWith("codefend_docs_ga=")));
   assert.ok(deletedCookies.some((value) => value.startsWith("_ga_TEST123456=")));

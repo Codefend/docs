@@ -1,9 +1,8 @@
 <script setup>
-import { nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { useRoute, withBase } from "vitepress";
+import { onBeforeUnmount, onMounted, ref } from "vue";
+import { withBase } from "vitepress";
 import { createAnalytics } from "./analytics.mjs";
 
-const route = useRoute();
 const available = ref(false);
 const showChoice = ref(false);
 let analytics;
@@ -18,15 +17,6 @@ onMounted(() => {
   showChoice.value = analytics.enabled && analytics.choice() === null;
   analytics.start();
 });
-
-watch(
-  () => route.path,
-  async () => {
-    await nextTick();
-    analytics?.pageView();
-  },
-  { flush: "post" },
-);
 
 onBeforeUnmount(() => analytics?.dispose());
 

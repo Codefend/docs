@@ -85,12 +85,12 @@ Pull requests run the validation workflow. The Pages workflow validates and depl
 
 ### Analytics
 
-1. Create a Google Analytics 4 Web data stream for `https://codefend.github.io/docs/`.
-2. Turn off **Enhanced measurement** in that stream. The site sends its own page views and outbound clicks; automatic measurement would duplicate them.
+1. Create a Google Analytics 4 Web data stream with `https://` selected and `codefend.github.io` as the website domain.
+2. Turn on **Enhanced measurement**. Enable **Page views** (including page changes based on browser history events) and **Outbound clicks**; leave the other measurement options off. Google records these events automatically.
 3. In GitHub **Settings → Secrets and variables → Actions → Variables**, add `VITE_GA_MEASUREMENT_ID` with the stream's `G-…` Measurement ID. This identifier is public.
 4. Deploy and verify page navigation and outbound clicks in Google Analytics Realtime after accepting analytics. Rejecting must produce no Analytics requests.
 
-Tracking runs only on the production docs address after consent. Missing IDs, local development, and previews leave it off. The [privacy page](src/privacy.md) explains the choice; visitors can change it at the bottom of any page. No analytics package is required.
+Tracking runs only on the production docs address after consent. Missing IDs, local development, and previews leave it off. The [privacy page](src/privacy.md) explains the choice; visitors can change it at the bottom of any page. The site loads Google's tag without sending manual events. No analytics package is required.
 
 ## License
 
