@@ -9,6 +9,7 @@ export default defineConfig({
   title: "Codefend",
   titleTemplate: ":title | Codefend",
   description,
+  appearance: "dark",
   lastUpdated: true,
   lang: "en-US",
   base: "/docs/",
