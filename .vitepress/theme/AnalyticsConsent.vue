@@ -50,7 +50,7 @@ function choose(accepted) {
   >
     <h2 id="analytics-heading">Help improve these docs</h2>
     <p>
-      Allow Google Analytics cookies to measure page visits and clicks on external links?
+      Allow optional analytics cookies to help us improve these docs?
       <a :href="withBase('/privacy')">Privacy details</a>
     </p>
     <div class="analytics-actions">
