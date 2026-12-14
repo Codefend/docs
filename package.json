@@ -13,7 +13,8 @@
     "examples:check": "node scripts/check-examples.mjs && node scripts/check-language-examples.mjs && node scripts/check-shared-data.mjs",
     "examples:update": "node scripts/update-example-output.mjs",
     "docs:check": "node scripts/check-docs.mjs",
-    "check": "npm run spell:check && npm run examples:check && npm run docs:build && npm run docs:check"
+    "analytics:check": "node --test scripts/check-analytics.mjs",
+    "check": "npm run spell:check && npm run analytics:check && npm run examples:check && npm run docs:build && npm run docs:check"
   },
   "overrides": {
     "vitepress": {
