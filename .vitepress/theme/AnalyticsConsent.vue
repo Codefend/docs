@@ -40,7 +40,7 @@ function choose(accepted) {
   <div class="analytics-footer">
     <a :href="withBase('/privacy')">Privacy</a>
     <button v-if="available" type="button" @click="showChoice = true">
-      Analytics settings
+      Cookie settings
     </button>
   </div>
   <section
@@ -48,14 +48,14 @@ function choose(accepted) {
     class="analytics-consent"
     aria-labelledby="analytics-heading"
   >
-    <h2 id="analytics-heading">Help improve these docs</h2>
+    <h2 id="analytics-heading">Cookies</h2>
     <p>
-      Allow optional analytics cookies to help us improve these docs?
+      We use cookies to measure website usage.
       <a :href="withBase('/privacy')">Privacy details</a>
     </p>
     <div class="analytics-actions">
-      <button type="button" @click="choose(true)">Accept analytics</button>
-      <button type="button" @click="choose(false)">Reject analytics</button>
+      <button type="button" @click="choose(true)">Accept</button>
+      <button type="button" @click="choose(false)">Reject</button>
     </div>
   </section>
 </template>
